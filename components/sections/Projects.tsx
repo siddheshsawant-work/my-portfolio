@@ -8,9 +8,14 @@ type Tab = (typeof FILTER_TABS)[number];
 export default function Projects({ initialTab = 'All' }: { initialTab?: Tab }) {
   const [active, setActive] = useState<string>(initialTab);
 
-  const filtered = active === 'All'
+  const matching = active === 'All'
     ? projects
     : projects.filter((p) => p.category.includes(active));
+
+  // On the QA tab, QA-first projects lead; other tabs keep the list order
+  const filtered = active === 'QA & Testing'
+    ? [...matching].sort((a, b) => Number(b.category[0] === active) - Number(a.category[0] === active))
+    : matching;
 
   return (
     <section
@@ -88,7 +93,7 @@ export default function Projects({ initialTab = 'All' }: { initialTab?: Tab }) {
             gap: '28px',
           }}
         >
-          {filtered.map((project) => (
+          {filtered.map((project, i) => (
             <article
               key={project.index}
               style={{
@@ -106,7 +111,7 @@ export default function Projects({ initialTab = 'All' }: { initialTab?: Tab }) {
                   style={{
                     fontFamily: 'var(--font-lora, Lora, Georgia, serif)',
                     color: '#FAFAF9',
-                    fontSize: project.index === '01' ? '28px' : '26px',
+                    fontSize: i === 0 ? '28px' : '26px',
                     fontWeight: 600,
                     lineHeight: 1.2,
                     margin: 0,
@@ -118,7 +123,7 @@ export default function Projects({ initialTab = 'All' }: { initialTab?: Tab }) {
                   style={{ color: 'var(--gold-on-deep)', fontFamily: 'ui-monospace, Menlo, monospace' }}
                   className="text-[11px]"
                 >
-                  {project.index}
+                  {String(i + 1).padStart(2, '0')}
                 </span>
               </div>
 
@@ -182,16 +187,18 @@ export default function Projects({ initialTab = 'All' }: { initialTab?: Tab }) {
                     </span>
                   ))}
                 </div>
-                <p
-                  style={{ color: 'var(--gold-on-deep)', margin: 0 }}
-                  className="flex items-center gap-[9px] text-[12px] tracking-[.08em] uppercase"
-                >
-                  <span
-                    style={{ background: 'var(--gold-on-deep)', borderRadius: '50%' }}
-                    className="w-[5px] h-[5px]"
-                  />
-                  {project.status}
-                </p>
+                {project.status && (
+                  <p
+                    style={{ color: 'var(--gold-on-deep)', margin: 0 }}
+                    className="flex items-center gap-[9px] text-[12px] tracking-[.08em] uppercase"
+                  >
+                    <span
+                      style={{ background: 'var(--gold-on-deep)', borderRadius: '50%' }}
+                      className="w-[5px] h-[5px]"
+                    />
+                    {project.status}
+                  </p>
+                )}
               </div>
             </article>
           ))}

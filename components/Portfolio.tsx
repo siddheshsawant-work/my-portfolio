@@ -19,7 +19,7 @@ export default function Portfolio({ profileKey }: { profileKey: ProfileKey }) {
         <Hero profile={profile} />
         <About profile={profile} />
         <Skills order={profile.skillOrder} />
-        <Experience />
+        <Experience focus={profileKey} />
         <Projects initialTab={profile.projectsTab} />
         <Credentials />
         <Resume docId={profile.resumeDocId} />

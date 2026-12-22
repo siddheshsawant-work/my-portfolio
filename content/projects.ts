@@ -6,7 +6,7 @@ export type Project = {
   qaNote?: string;
   tags: string[];
   category: string[];
-  status: string;
+  status?: string;
 };
 
 export const FILTER_TABS = ['All', 'AI-Assisted Engineering', 'Program Management', 'QA & Testing'] as const;
@@ -48,5 +48,29 @@ export const projects: Project[] = [
     tags: ['Program Management', 'Technical Documentation', 'Architecture'],
     category: ['Program Management'],
     status: 'Live, in production',
+  },
+  {
+    index: '05',
+    title: 'QA Automation Frameworks',
+    lead: 'Reusable Automation Built with Claude Skills',
+    body: 'Used Claude skills to build multiple reusable automation frameworks, eliminating ~90% of manual effort for standard QA test cases and significantly accelerating regression cycles. Expanded Playwright coverage and introduced GitHub Copilot into QA workflows.',
+    tags: ['Claude', 'Playwright', 'GitHub Copilot'],
+    category: ['QA & Testing', 'AI-Assisted Engineering'],
+  },
+  {
+    index: '06',
+    title: 'Shift-Left & QA Freeze',
+    lead: 'Release Quality Process',
+    body: 'Embedded QA from the requirements stage, reducing rework cycles by ~30% across concurrent product streams. Introduced a dedicated QA freeze after code freeze to build and harden automation ahead of release, reducing last-mile defect leakage.',
+    tags: ['Shift-Left', 'Test Strategy', 'Release Gating'],
+    category: ['QA & Testing'],
+  },
+  {
+    index: '07',
+    title: 'QA Metrics & Release Health Dashboards',
+    lead: 'Decision-Ready Quality Visibility',
+    body: 'Designed and shipped custom dashboards with Claude and MCP for QA metrics and release health, giving visibility beyond what Jira and Discovery supported, with no additional engineering headcount.',
+    tags: ['Claude', 'MCP', 'QA Metrics'],
+    category: ['QA & Testing', 'AI-Assisted Engineering'],
   },
 ];

@@ -46,9 +46,9 @@ export const profiles: Record<ProfileKey, Profile> = {
     key: 'default',
     path: '/',
     label: 'Full profile',
-    metaTitle: 'Siddhesh Sawant | Technical Program Manager',
+    metaTitle: 'Siddhesh Sawant | QA Manager & Technical Program Manager',
     metaDescription:
-      '13+ years across SaaS, QA leadership, and technical program delivery. Technical Program Manager based in Mumbai, India. Open to new opportunities.',
+      '13+ years across SaaS, QA leadership, and technical program delivery. QA Manager & Technical Program Manager based in Mumbai, India. Open to new opportunities.',
     hero: {
       eyebrow: 'QA Leadership + Program Management',
       lines: [

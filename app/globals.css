@@ -322,6 +322,23 @@
     grid-template-columns: 1fr 1fr !important;
     gap: 14px !important;
   }
+  .timeline-labels,
+  .timeline-spine {
+    display: none !important;
+  }
+  .timeline-tracks {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 36px;
+  }
+  .timeline-track {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .timeline-track-lead {
+    order: -1;
+  }
   .unstick {
     position: static !important;
     top: auto !important;

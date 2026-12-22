@@ -1,4 +1,5 @@
-import { programs, roles, history } from '@/content/experience';
+import { programs, roles, history, type Program } from '@/content/experience';
+import type { ProfileKey } from '@/content/profiles';
 
 function Bullet({ text }: { text: string }) {
   return (
@@ -12,6 +13,26 @@ function Bullet({ text }: { text: string }) {
       />
       {text}
     </span>
+  );
+}
+
+function ProgramDetail({ prog }: { prog: Program }) {
+  return (
+    <>
+      <p
+        style={{ color: 'var(--txt)', opacity: 0.85, margin: 0 }}
+        className="text-[13px] leading-[1.85] font-light"
+      >
+        {prog.body}
+      </p>
+      {prog.bullets.length > 0 && (
+        <div className="flex flex-col gap-[6px] mt-[12px]">
+          {prog.bullets.map((b) => (
+            <Bullet key={b} text={b} />
+          ))}
+        </div>
+      )}
+    </>
   );
 }
 
@@ -42,7 +63,17 @@ function RolePeriod({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function Experience() {
+export default function Experience({ focus = 'default' }: { focus?: ProfileKey }) {
+  // /pm leads with Program Management; /qa keeps QA first and condenses the programs
+  const pmFirst = focus === 'pm';
+  const condensePrograms = focus === 'qa';
+  const columns = focus === 'qa' ? '0.56fr 0.44fr' : focus === 'pm' ? '0.6fr 0.4fr' : '0.44fr 0.56fr';
+  const spine = focus === 'qa' ? '56%' : focus === 'pm' ? '60%' : '44%';
+  const firstColumn = { gridColumn: 1, gridRow: 1, paddingRight: '28px' };
+  const secondColumn = { gridColumn: 2, gridRow: 1, paddingLeft: '28px' };
+  const qaStyle = pmFirst ? secondColumn : firstColumn;
+  const pmStyle = pmFirst ? firstColumn : secondColumn;
+
   return (
     <section
       id="experience"
@@ -117,56 +148,49 @@ export default function Experience() {
           <div>
             {/* Track labels */}
             <div
+              className="timeline-labels"
               style={{
                 display: 'grid',
-                gridTemplateColumns: '0.44fr 0.56fr',
+                gridTemplateColumns: columns,
                 marginBottom: '10px',
               }}
             >
-              <p
-                style={{
-                  color: 'var(--gold)',
-                  margin: 0,
-                  fontSize: '11px',
-                  fontWeight: 600,
-                  letterSpacing: '.18em',
-                  textTransform: 'uppercase',
-                  paddingRight: '28px',
-                  textAlign: 'right',
-                }}
-              >
-                QA Leadership
-              </p>
-              <p
-                style={{
-                  color: 'var(--gold)',
-                  margin: 0,
-                  fontSize: '11px',
-                  fontWeight: 600,
-                  letterSpacing: '.18em',
-                  textTransform: 'uppercase',
-                  paddingLeft: '28px',
-                }}
-              >
-                Program Management
-              </p>
+              {(pmFirst ? ['Program Management', 'QA Leadership'] : ['QA Leadership', 'Program Management']).map((label, i) => (
+                <p
+                  key={label}
+                  style={{
+                    color: 'var(--gold)',
+                    margin: 0,
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    letterSpacing: '.18em',
+                    textTransform: 'uppercase',
+                    textAlign: i === 0 ? 'right' : 'left',
+                    ...(i === 0 ? { paddingRight: '28px' } : { paddingLeft: '28px' }),
+                  }}
+                >
+                  {label}
+                </p>
+              ))}
             </div>
 
             {/* Spine + two columns */}
             <div
+              className="timeline-tracks"
               style={{
                 position: 'relative',
                 display: 'grid',
-                gridTemplateColumns: '0.44fr 0.56fr',
+                gridTemplateColumns: columns,
                 alignItems: 'start',
                 borderTop: '2px solid var(--gold)',
               }}
             >
-              {/* Vertical center spine — position matches 0.44fr / 0.56fr split */}
+              {/* Vertical center spine — position matches the column split */}
               <div
+                className="timeline-spine"
                 style={{
                   position: 'absolute',
-                  left: '44%',
+                  left: spine,
                   top: 0,
                   bottom: 0,
                   width: '1px',
@@ -176,8 +200,8 @@ export default function Experience() {
                 }}
               />
 
-              {/* Left column: QA roles (newest first) */}
-              <div style={{ paddingRight: '28px', position: 'relative', zIndex: 1 }}>
+              {/* QA roles (newest first) */}
+              <div className="timeline-track" style={{ ...qaStyle, position: 'relative', zIndex: 1 }}>
 
                 {/* Associate Manager, QA */}
                 <div style={{ paddingTop: '30px', paddingBottom: '36px' }}>
@@ -252,8 +276,8 @@ export default function Experience() {
                 </div>
               </div>
 
-              {/* Right column: PM role */}
-              <div style={{ paddingLeft: '28px', position: 'relative', zIndex: 1 }}>
+              {/* PM role */}
+              <div className={pmFirst ? 'timeline-track timeline-track-lead' : 'timeline-track'} style={{ ...pmStyle, position: 'relative', zIndex: 1 }}>
                 <div style={{ paddingTop: '30px' }}>
                   <div className="flex items-start gap-[10px]">
                     <span
@@ -283,31 +307,35 @@ export default function Experience() {
                   </p>
 
                   <div className="flex flex-col">
-                    {programs.map((prog) => (
-                      <div
-                        key={prog.name}
-                        style={{ borderTop: '1px solid var(--line)', paddingTop: '18px', paddingBottom: '18px' }}
-                      >
-                        <h5
-                          style={{ color: 'var(--navy)', margin: '0 0 10px', fontSize: '13.5px', fontWeight: 500 }}
+                    {programs.map((prog) =>
+                      condensePrograms ? (
+                        <details
+                          key={prog.name}
+                          style={{ borderTop: '1px solid var(--line)', paddingTop: '12px', paddingBottom: '12px' }}
                         >
-                          {prog.name}
-                        </h5>
-                        <p
-                          style={{ color: 'var(--txt)', opacity: 0.85, margin: 0 }}
-                          className="text-[13px] leading-[1.85] font-light"
-                        >
-                          {prog.body}
-                        </p>
-                        {prog.bullets.length > 0 && (
-                          <div className="flex flex-col gap-[6px] mt-[12px]">
-                            {prog.bullets.map((b) => (
-                              <Bullet key={b} text={b} />
-                            ))}
+                          <summary
+                            style={{ color: 'var(--navy)', cursor: 'pointer', fontSize: '13.5px', fontWeight: 500 }}
+                          >
+                            {prog.name}
+                          </summary>
+                          <div style={{ paddingTop: '10px' }}>
+                            <ProgramDetail prog={prog} />
                           </div>
-                        )}
-                      </div>
-                    ))}
+                        </details>
+                      ) : (
+                        <div
+                          key={prog.name}
+                          style={{ borderTop: '1px solid var(--line)', paddingTop: '18px', paddingBottom: '18px' }}
+                        >
+                          <h5
+                            style={{ color: 'var(--navy)', margin: '0 0 10px', fontSize: '13.5px', fontWeight: 500 }}
+                          >
+                            {prog.name}
+                          </h5>
+                          <ProgramDetail prog={prog} />
+                        </div>
+                      )
+                    )}
                   </div>
                 </div>
               </div>

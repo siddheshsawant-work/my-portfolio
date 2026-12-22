@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { profiles, type ProfileKey } from '@/content/profiles';
 
 export default function Footer({ profile }: { profile: ProfileKey }) {
-  const others = Object.values(profiles).filter((p) => p.key !== profile);
+  const others = profile === 'default' ? Object.values(profiles).filter((p) => p.key !== profile) : [];
   return (
     <footer style={{ background: 'var(--deep)' }} className="py-[34px] px-8">
       <div className="max-w-[1180px] mx-auto flex flex-wrap items-center justify-between gap-[18px]">

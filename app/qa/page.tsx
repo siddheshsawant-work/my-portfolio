@@ -7,6 +7,7 @@ const profile = profiles.qa;
 export const metadata: Metadata = {
   title: profile.metaTitle,
   description: profile.metaDescription,
+  keywords: ['QA Manager', 'QA Lead', 'Test Strategy', 'Test Automation', 'Playwright', 'ISTQB', 'SaaS', 'Mumbai'],
 };
 
 export default function Page() {
