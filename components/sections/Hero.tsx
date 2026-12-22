@@ -1,4 +1,13 @@
-export default function Hero() {
+import type { Profile } from '@/content/profiles';
+
+const joinLine = (line: string) =>
+  line
+    .split('|')
+    .map((part) => part.trim())
+    .join('\u00a0 |\u00a0 ');
+
+export default function Hero({ profile }: { profile: Profile }) {
+  const { hero } = profile;
   return (
     <section
       id="top"
@@ -22,7 +31,7 @@ export default function Hero() {
               style={{ color: 'var(--gold)' }}
               className="m-0 mb-[22px] text-[12px] font-medium tracking-[.22em] uppercase"
             >
-              QA Leadership + Program Management
+              {hero.eyebrow}
             </p>
 
             <h1
@@ -50,9 +59,9 @@ export default function Hero() {
               style={{ color: 'var(--txt)', opacity: 0.7 }}
               className="m-0 mb-[18px] text-[15px] leading-[1.7] font-normal tracking-[.02em]"
             >
-              QA Manager &nbsp;|&nbsp; Technical Program Manager &nbsp;|&nbsp; SaaS &amp; E-Commerce Platform Delivery
+              {joinLine(hero.lines[0])}
               <br />
-              AI-Augmented Dev &amp; QA &nbsp;|&nbsp; ISTQB Certified ×2
+              {joinLine(hero.lines[1])}
             </p>
 
             <p
@@ -65,7 +74,7 @@ export default function Hero() {
               } as React.CSSProperties}
               className="m-0 mb-10 leading-[1.5] font-normal"
             >
-              I lead QA teams, run programs and build the tools that make both better.
+              {hero.tagline}
             </p>
 
             {/* CTAs */}
@@ -94,8 +103,7 @@ export default function Hero() {
               } as React.CSSProperties}
               className="m-0 mt-[34px] pt-[26px] text-[14px] leading-[1.8] font-light"
             >
-              Based in Mumbai, India. 13+ years across QA leadership, technical program delivery in SaaS
-              and E-Commerce Platforms. Open to new opportunities.
+              {hero.intro}
             </p>
           </div>
 

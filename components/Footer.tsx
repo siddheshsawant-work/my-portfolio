@@ -1,4 +1,8 @@
-export default function Footer() {
+import Link from 'next/link';
+import { profiles, type ProfileKey } from '@/content/profiles';
+
+export default function Footer({ profile }: { profile: ProfileKey }) {
+  const others = Object.values(profiles).filter((p) => p.key !== profile);
   return (
     <footer style={{ background: 'var(--deep)' }} className="py-[34px] px-8">
       <div className="max-w-[1180px] mx-auto flex flex-wrap items-center justify-between gap-[18px]">
@@ -11,6 +15,18 @@ export default function Footer() {
         >
           Built with Next.js · Hosted on Vercel
         </span>
+        <div className="flex gap-[26px]">
+          {others.map((p) => (
+            <Link
+              key={p.key}
+              href={p.path}
+              style={{ color: 'rgba(250,250,249,.75)' }}
+              className="text-[12.5px] tracking-[.1em] uppercase hover:text-white transition-colors duration-200"
+            >
+              {p.label}
+            </Link>
+          ))}
+        </div>
         <div className="flex gap-[26px]">
           <a
             href="https://in.linkedin.com/in/siddhesh-sawant-0283349"

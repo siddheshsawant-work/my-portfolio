@@ -3,12 +3,13 @@ export type Project = {
   title: string;
   lead: string;
   body: string;
+  qaNote?: string;
   tags: string[];
   category: string[];
   status: string;
 };
 
-export const FILTER_TABS = ['All', 'Program Management', 'AI-Assisted Engineering', 'QA & Testing'] as const;
+export const FILTER_TABS = ['All', 'AI-Assisted Engineering', 'Program Management', 'QA & Testing'] as const;
 
 export const projects: Project[] = [
   {
@@ -16,17 +17,18 @@ export const projects: Project[] = [
     title: 'TSO360',
     lead: 'Full-Stack Internal Service Desk Platform',
     body: 'Personally designed, built, and shipped using React/Next.js, PostgreSQL, GCP, Google Workspace SSO. Replaced Jira Service Desk (~$40K/year, 200+ users), now used by 500+ users org-wide with built-in time logging, Snowflake API sync, resourcing dashboards, and analytics.',
+    qaNote: 'QA planning and leadership: defined the test strategy and led QA through to the production release.',
     tags: ['React', 'Next.js', 'PostgreSQL', 'GCP', 'Claude', 'Snowflake API', 'Workspace SSO'],
-    category: ['AI-Assisted Engineering', 'Program Management'],
+    category: ['AI-Assisted Engineering', 'Program Management', 'QA & Testing'],
     status: 'Live, in production',
   },
   {
     index: '02',
-    title: 'Salesforce Dashboard Websites',
+    title: 'Salesforce Dashboards & Websites',
     lead: 'Custom Reporting Beyond Native Limits',
-    body: 'Custom internal reporting websites built using Claude + Salesforce MCP to pull data beyond native Salesforce reporting/dashboard limits. Deployed on GCP, version-controlled on GitHub.',
+    body: 'Managed the Salesforce dashboards and built custom internal reporting websites with Claude through an AI-assisted workflow, using the Salesforce MCP to pull data beyond native Salesforce reporting/dashboard limits. Deployed on GCP, version-controlled on GitHub.',
     tags: ['React', 'Node.js', 'Salesforce MCP', 'Claude', 'GCP', 'GitHub'],
-    category: ['Program Management'],
+    category: ['AI-Assisted Engineering', 'Program Management'],
     status: 'Live, in production',
   },
   {

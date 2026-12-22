@@ -9,7 +9,8 @@ const rowStyle: React.CSSProperties = {
   borderTop: '1px solid var(--line)',
 };
 
-export default function Skills() {
+export default function Skills({ order }: { order: string[] }) {
+  const ordered = order.map((num) => skills.find((s) => s.num === num)!);
   return (
     <section
       id="skills"
@@ -25,7 +26,7 @@ export default function Skills() {
         </p>
 
         <div className="flex flex-col">
-          {skills.map((skill) => (
+          {ordered.map((skill, i) => (
             <div key={skill.num} style={rowStyle} className="skill-row">
               {/* Left: index + category name */}
               <div className="flex items-baseline gap-[14px]">
@@ -33,7 +34,7 @@ export default function Skills() {
                   style={{ color: 'var(--gold)', fontFamily: 'ui-monospace, Menlo, monospace' }}
                   className="text-[11px] tracking-[.05em]"
                 >
-                  {skill.num}
+                  {String(i + 1).padStart(2, '0')}
                 </span>
                 <h3
                   style={{

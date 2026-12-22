@@ -3,8 +3,10 @@
 import { useState } from 'react';
 import { projects, FILTER_TABS } from '@/content/projects';
 
-export default function Projects() {
-  const [active, setActive] = useState<string>('All');
+type Tab = (typeof FILTER_TABS)[number];
+
+export default function Projects({ initialTab = 'All' }: { initialTab?: Tab }) {
+  const [active, setActive] = useState<string>(initialTab);
 
   const filtered = active === 'All'
     ? projects
@@ -39,7 +41,7 @@ export default function Projects() {
           style={{ color: 'rgba(250,250,249,.6)', margin: '0 0 40px', maxWidth: '58ch' }}
           className="text-[15px] leading-[1.8] font-light"
         >
-          Selected work and initiatives from recent times.
+          Some of the work and initiatives, recent and ongoing.
         </p>
 
         {/* Filter tabs */}
@@ -68,6 +70,15 @@ export default function Projects() {
             );
           })}
         </div>
+
+        {filtered.length === 0 && (
+          <p
+            style={{ color: 'rgba(250,250,249,.6)', border: '1px dashed rgba(200,155,60,.35)', padding: '40px 34px' }}
+            className="m-0 text-[15px] leading-[1.8] font-light"
+          >
+            Case studies for {active} are coming soon.
+          </p>
+        )}
 
         {/* Cards grid */}
         <div
@@ -148,6 +159,15 @@ export default function Projects() {
               >
                 {project.body}
               </p>
+
+              {project.qaNote && (
+                <p
+                  style={{ color: 'rgba(250,250,249,.78)', margin: 0, borderLeft: '2px solid var(--gold-on-deep)', paddingLeft: '14px' }}
+                  className="text-[14.5px] leading-[1.8] font-light"
+                >
+                  {project.qaNote}
+                </p>
+              )}
 
               {/* Tags + status */}
               <div className="mt-auto pt-[14px] flex flex-col gap-4">

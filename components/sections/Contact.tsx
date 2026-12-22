@@ -15,7 +15,7 @@ function FieldLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function Contact() {
+export default function Contact({ openTo }: { openTo: string }) {
   const [fields, setFields] = useState({ name: '', email: '', subject: 'Job Opportunity', message: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
@@ -275,7 +275,7 @@ export default function Contact() {
                 <span className="text-[11.5px] font-medium tracking-[.14em] uppercase">Open to</span>
               </div>
               <p style={{ color: 'var(--txt)', margin: 0 }} className="text-[15px] leading-[1.8] font-light">
-                QA Lead/Manager, Program/Product Manager
+                {openTo}
               </p>
             </div>
 

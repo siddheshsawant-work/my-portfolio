@@ -34,8 +34,8 @@ export const programs: Program[] = [
     ],
   },
   {
-    name: 'Custom Salesforce Dashboard Websites',
-    body: "Salesforce's native reporting has real limits, especially across objects. I used Claude with Salesforce MCP to pull data programmatically and built internal dashboard websites in React and Node.js that surface exactly what the team needs, the way the team needs it. Code on GitHub, deployed on GCP, standard secure development practices.",
+    name: 'Salesforce Dashboards & Websites',
+    body: "I managed the Salesforce dashboards, and native reporting has real limits, especially across objects. To get past them, I used Claude with Salesforce MCP to pull data programmatically and built internal dashboard websites in React and Node.js that surface exactly what the team needs, the way the team needs it. Code on GitHub, deployed on GCP, standard secure development practices.",
     bullets: [],
   },
   {
