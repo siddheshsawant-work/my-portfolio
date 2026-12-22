@@ -27,6 +27,7 @@ export type Profile = {
 };
 
 const RESUME_DOC_ID = '1lFYCXB-JZQagrjDSvF6-t5vnhYEA2z5BDhj6duGdP8g';
+const PM_RESUME_DOC_ID = '11M65mvsef81kSHxvrwvVWKxpvwpFwwQYNFxam05tB5w';
 
 const stat = (label: string): Stat => {
   const found = allStats.find((s) => s.label === label);
@@ -151,7 +152,7 @@ export const profiles: Record<ProfileKey, Profile> = {
     },
     skillOrder: ['02', '03', '04', '06', '05', '01'],
     openTo: 'Technical Program Manager, Program/Product Manager',
-    resumeDocId: RESUME_DOC_ID,
+    resumeDocId: PM_RESUME_DOC_ID,
     projectsTab: 'Program Management',
   },
 };
