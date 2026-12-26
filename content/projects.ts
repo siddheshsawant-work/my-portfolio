@@ -32,6 +32,15 @@ export const projects: Project[] = [
     status: 'Live, in production',
   },
   {
+    index: '08',
+    title: 'Sports Card Art Engine',
+    lead: 'Structured Prompts for Collectible Card Art',
+    body: 'Built an engine that turns design choices (30 styles, 24 palettes, 10 layouts and 3 rarity tiers) into image prompts for FLUX.1 and Qwen-Image. The model draws only the background; names, stats and photos are rendered in code so text stays crisp, and every prompt bars text and logos.',
+    tags: ['Next.js', 'TypeScript', 'Prompt Engineering', 'FLUX.1', 'Qwen-Image', 'FastAPI', 'Hugging Face'],
+    category: ['AI-Assisted Engineering'],
+    status: 'Live, in production',
+  },
+  {
     index: '03',
     title: 'Healthcheck Application',
     lead: 'Release Management',
