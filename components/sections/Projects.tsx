@@ -96,6 +96,8 @@ export default function Projects({ initialTab = 'All' }: { initialTab?: Tab }) {
           {filtered.map((project, i) => (
             <article
               key={project.index}
+              id={project.slug}
+              className="project-card"
               style={{
                 background: 'var(--deep-card)',
                 border: '1px solid rgba(200,155,60,.35)',
