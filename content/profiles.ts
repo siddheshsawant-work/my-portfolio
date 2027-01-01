@@ -52,8 +52,8 @@ export const profiles: Record<ProfileKey, Profile> = {
     hero: {
       eyebrow: 'QA Leadership + Program Management',
       lines: [
-        'QA Manager | Technical Program Manager | SaaS & E-Commerce Platform Delivery',
-        'AI-Augmented Dev & QA | ISTQB Certified ×2',
+        'QA Manager | Technical Program Manager | SaaS, CMS & E-Commerce',
+        'Platform Delivery | AI-Augmented Dev & QA | ISTQB® ×2 | PSM™ I',
       ],
       tagline: 'I lead QA teams, run programs and build the tools that make both better.',
       intro:
@@ -86,8 +86,8 @@ export const profiles: Record<ProfileKey, Profile> = {
     hero: {
       eyebrow: 'QA Leadership',
       lines: [
-        'QA Manager | Test Strategy & Release Gating | SaaS & E-Commerce',
-        'Automation & AI-Augmented QA | ISTQB Certified ×2',
+        'QA Manager | Test Strategy & Release Gating | SaaS, CMS & E-Commerce',
+        'Platform Delivery | Automation & AI-Augmented QA | ISTQB® ×2 | PSM™ I',
       ],
       tagline: 'I lead QA teams that give leadership real confidence in what ships.',
       intro:
@@ -125,8 +125,8 @@ export const profiles: Record<ProfileKey, Profile> = {
     hero: {
       eyebrow: 'Technical Program Management',
       lines: [
-        'Technical Program Manager | SaaS & E-Commerce Platform Delivery',
-        'Stakeholder Alignment | Release Ownership | AI-Augmented Tooling',
+        'Technical Program Manager | PSM™ I | SaaS, CMS & E-Commerce',
+        'Platform Delivery | Stakeholder Alignment | Release Ownership | AI-Augmented Tooling',
       ],
       tagline: 'I run the programs and build the tools that keep them moving.',
       intro:

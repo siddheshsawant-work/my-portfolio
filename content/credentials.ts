@@ -32,11 +32,12 @@ export const education: Education[] = [
 ];
 
 export const certifications: Certification[] = [
+  { name: 'Professional Scrum Master™ I (PSM I)', issuer: 'Scrum.org', date: 'Dec 2026' },
   { name: 'Contentstack Developer Certification', issuer: 'Contentstack', date: 'Dec 2025' },
-  { name: 'Data & Insights Practitioner Certification', issuer: 'Contentstack', date: 'Sep 2025' },
   { name: 'Managing Project Stakeholders', issuer: 'LinkedIn Learning', date: 'Nov 2025' },
-  { name: 'Generative AI Overview for Project Managers', issuer: 'PMI', date: 'Jul 2025' },
   { name: 'Generative AI Foundations', issuer: 'upGrad', date: 'Oct 2025' },
+  { name: 'Data & Insights Practitioner Certification', issuer: 'Contentstack', date: 'Sep 2025' },
+  { name: 'Generative AI Overview for Project Managers', issuer: 'PMI', date: 'Jul 2025' },
   { name: 'ISTQB® Certified Tester – AI Testing', issuer: 'ISTQB', date: 'Feb 2025' },
   { name: 'ISTQB® Foundation Level', issuer: 'ISTQB', date: 'Jan 2025' },
   { name: 'Playwright Automation Framework', issuer: 'Udemy', date: 'Jul 2024' },
